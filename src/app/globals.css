@@ -1,0 +1,78 @@
+/* =============================================================================
+ * globals.css — Style กลางของทั้งระบบ (เจ้าของ: คนที่ 1)
+ * -----------------------------------------------------------------------------
+ * ค่าทุกตัวในไฟล์นี้ตรงกับหน้า "Design System" ใน Figma
+ *   - สี        → Figma variable "color/..."   → class เช่น bg-primary, text-danger
+ *   - มุมโค้ง    → Figma variable "radius/..."  → class เช่น rounded-md, rounded-lg
+ *   - ขนาดตัวอักษร → Figma text style            → class เช่น text-title, text-body
+ *
+ * กติกา:
+ *   1) ห้ามใส่รหัสสีเองในหน้าจอ เช่น bg-[#007f5f] หรือ bg-emerald-700 → ใช้ bg-primary
+ *   2) ถ้าต้องเพิ่ม/แก้ token ให้แก้ที่ไฟล์นี้ไฟล์เดียว แล้วแจ้งคนที่ 1 ให้แก้ Figma ให้ตรงกัน
+ *   3) ปุ่ม ป้ายสถานะ การ์ด ช่องกรอก ให้ใช้ component ใน src/components/ui
+ *      ไม่ต้องเขียน class เองซ้ำ (ดู docs/STYLE_GUIDE.md)
+ * ========================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---------- สี (ตรงกับ Figma: color/...) ---------- */
+  --color-primary: #007f5f;        /* ปุ่มหลัก, เมนูที่เลือก, หัวข้อหน้า */
+  --color-primary-soft: #edf7f2;   /* พื้นกล่องข้อมูลอ่านอย่างเดียว, พื้นหลังแอป */
+  --color-surface: #ffffff;        /* พื้นการ์ด / popup / sidebar */
+  --color-text: #1f2926;           /* ตัวอักษรหลัก */
+  --color-text-muted: #5e6b66;     /* ตัวอักษรรอง, label, คำอธิบาย */
+  --color-text-inverse: #ffffff;   /* ตัวอักษรบนพื้นสีเข้ม */
+  --color-border: #cfe3da;         /* เส้นขอบการ์ด, เส้นแบ่งตาราง */
+  --color-border-input: #bfd5cb;   /* เส้นขอบช่องกรอก */
+  --color-danger: #d93838;         /* ส่งกลับแก้ไข, ยกเลิกคำขอ, error */
+  --color-warning: #f29400;        /* รออนุมัติ */
+  --color-warning-soft: #fff4e0;   /* พื้นป้าย "รอคุณพิจารณา" */
+  --color-warning-strong: #a85600; /* ตัวอักษรป้าย "รอคุณพิจารณา" */
+  --color-info: #0093b4;           /* รอบัญชีทำจ่าย */
+  --color-disabled: #d1d9d6;       /* ปุ่มที่กดไม่ได้ */
+
+  /* ---------- มุมโค้ง (ตรงกับ Figma: radius/...) ---------- */
+  --radius-sm: 8px;    /* ปุ่มขนาด S */
+  --radius-md: 10px;   /* ปุ่มขนาด L, ช่องกรอก, กล่องข้อมูลย่อย */
+  --radius-lg: 16px;   /* การ์ด, popup */
+
+  /* ---------- ขนาดตัวอักษร (ตรงกับ Figma text style) ---------- */
+  --text-title: 24px;          /* Page/Title — ชื่อหน้า */
+  --text-title--line-height: 1.35;
+  --text-section: 22px;        /* Section/Title — หัวข้อในการ์ด */
+  --text-section--line-height: 1.4;
+  --text-body: 15px;           /* Body — เนื้อหาทั่วไป */
+  --text-body--line-height: 1.6;
+  --text-caption: 13px;        /* Caption — คำอธิบาย / breadcrumb */
+  --text-caption--line-height: 1.5;
+  --text-badge: 12px;          /* Badge — ป้ายสถานะ */
+  --text-badge--line-height: 1.4;
+
+  /* ---------- อื่น ๆ ---------- */
+  --shadow-modal: 0 12px 40px rgb(0 0 0 / 0.16);
+
+  /* ---------- เฉพาะหน้า login (ตรงกับ Figma frame "LOGIN (ปรับปรุง)") ---------- */
+  --color-login-from: #daffec;     /* พื้นไล่สีมุมซ้ายบน */
+  --color-login-to: #e9eeeb;       /* พื้นไล่สีมุมขวาล่าง */
+  --shadow-login-card: 0 16px 40px rgb(0 128 94 / 0.18);
+  --shadow-login-button: 0 16px 40px rgb(0 128 94 / 0.3);
+  --shadow-focus: 0 0 0 4px rgb(0 127 95 / 0.12);
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-primary-soft text-body text-text antialiased;
+  }
+
+  /* โฟกัสด้วยคีย์บอร์ดให้เห็นชัดทุกที่ */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
